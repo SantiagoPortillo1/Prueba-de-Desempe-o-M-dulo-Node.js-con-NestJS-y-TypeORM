@@ -1,98 +1,139 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Sistema de Gestión de Tickets
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## 👨‍💻 Desarrollador
+- **Nombre**: Santiago Portillo
+- **Clan**: Tayrona
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🚀 Enlace al Repositorio
+[GitHub Repository](https://github.com/SantiagoPortillo1/Prueba-de-Desempe-o-M-dulo-Node.js-con-NestJS-y-TypeORM.git)
 
-## Description
+## 📋 Requisitos Previos
+- Node.js (v16 o superior)
+- npm o yarn
+- PostgreSQL (v12 o superior)
+- Git
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🛠 Instalación
 
-## Project setup
+1. **Clonar el repositorio**
+   ```bash
+   git clone https://github.com/SantiagoPortillo1/Prueba-de-Desempe-o-M-dulo-Node.js-con-NestJS-y-TypeORM.git
+   ```
 
-```bash
-$ npm install
+2. **Instalar dependencias**
+   ```bash
+   npm install
+   ```
+
+3. **Configurar variables de entorno**
+   ```bash
+   cp .env.example .env
+   ```
+   Luego, edita el archivo `.env` con tus credenciales.
+
+4. **Configurar la base de datos**
+   ```bash
+   # Crear base de datos
+   createdb tickets_db
+   
+   # Ejecutar migraciones
+   npm run migration:run
+   
+   # O restaurar desde el dump
+   psql -U postgres -d tickets_db < database/dump.sql
+   ```
+
+5. **Iniciar el servidor**
+   ```bash
+   # Modo desarrollo
+   npm run start:dev
+   
+   # Modo producción
+   npm run build
+   npm run start:prod
+   ```
+
+## 🌐 Documentación de la API (Swagger)
+Una vez que el servidor esté en ejecución, puedes acceder a la documentación de la API en:
+
+📚 **Swagger UI**: http://localhost:3000/docs
+
+## 🔍 Ejemplos de Endpoints
+
+### Autenticación
+```http
+POST /auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
 ```
 
-## Compile and run the project
+### Crear un Ticket
+```http
+POST /tickets
+Authorization: Bearer <token>
+Content-Type: application/json
 
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+{
+  "title": "Problema con el servidor",
+  "description": "El servidor no responde a las peticiones",
+  "clientId": "550e8400-e29b-41d4-a716-446655440001",
+  "categoryId": "550e8400-e29b-41d4-a716-446655440002"
+}
 ```
 
-## Run tests
+### Actualizar un Ticket
+```http
+PATCH /tickets/:id
+Authorization: Bearer <token>
+Content-Type: application/json
 
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+{
+  "status": "in_progress",
+  "technicianId": "550e8400-e29b-41d4-a716-446655440003"
+}
 ```
 
-## Deployment
+## 🗃️ Estructura de la Base de Datos
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+El archivo `database/dump.sql` contiene la estructura completa de la base de datos junto con datos de ejemplo.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## 🔒 Variables de Entorno
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+Crea un archivo `.env` en la raíz del proyecto con las siguientes variables:
+
+```env
+# Configuración de la base de datos
+DB_HOST=localhost
+DB_PORT=5432
+DB_USERNAME=postgres
+DB_PASSWORD=tu_contraseña
+DB_DATABASE=tickets_db
+
+# Configuración de JWT
+JWT_SECRET=tu_clave_secreta_jwt
+JWT_EXPIRES_IN=1d
+
+# Configuración del servidor
+PORT=3000
+NODE_ENV=development
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 🧪 Ejecutar Pruebas
 
-## Resources
+```bash
+# Ejecutar pruebas unitarias
+npm test
 
-Check out a few resources that may come in handy when working with NestJS:
+# Ejecutar pruebas e2e
+npm run test:e2e
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# Ver cobertura de pruebas
+npm run test:cov
+```
 
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 📝 Licencia
+Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
